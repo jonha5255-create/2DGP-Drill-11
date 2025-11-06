@@ -24,8 +24,13 @@ def handle_events():
 def init():
     global boy
 
-    zombie = [Zombie() for _ in range(4)]
-    game_world.add_objects(zombie,1)
+    global zombies
+    zombies = [Zombie() for _ in range(4)]
+    game_world.add_objects(zombies,1)
+    for zombie in zombies:
+        game_world.add_collision_pairs('boy:zombie',None,zombie)
+        game_world.add_collision_pairs('zombie:ball',zombie,None)
+
 
      # 배경 바닥에
 
@@ -42,8 +47,10 @@ def init():
     game_world.add_objects(balls,1)
 
     game_world.add_collision_pairs('boy:ball',boy,None)
+    game_world.add_collision_pairs('boy:zombie',boy,None)
     for ball in balls:
         game_world.add_collision_pairs('boy:ball',None,ball)
+        game_world.add_collision_pairs('zombie:ball',None,ball)
 
 def update():
     game_world.update()

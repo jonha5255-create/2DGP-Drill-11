@@ -187,3 +187,5 @@ class Boy:
     def handel_collision(self, group, other):
         if group == 'boy:ball':
             self.ball_count += 1
+        elif group == 'boy:zombie':
+            game_framework.quit()
