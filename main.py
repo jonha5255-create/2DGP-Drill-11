@@ -7,3 +7,4 @@ open_canvas(1600, 600)
 game_framework.run(start_mode)
 close_canvas()
 
+#과제 제출 커밋용
