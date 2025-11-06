@@ -38,9 +38,7 @@ class Zombie:
         self.size_w, self.size_h = 200, 200
 
     def get_bb(self):
-        half_w = self.size_w / 2
-        half_h = self.size_h / 2
-        return self.x - half_w, self.y - half_h, self.x + half_w, self.y + half_h
+        return self.x - (self.size_w /2), self.y - (self.size_h /2), self.x + (self.size_w /2), self.y + (self.size_h /2)
 
     def update(self):
         self.frame = (self.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % FRAMES_PER_ACTION
@@ -67,10 +65,12 @@ class Zombie:
         if group == 'boy:zombie':
             game_framework.quit()
         elif group == 'zombie:ball':
-            self.size_half()
+            # self.size_half()
+            pass
 
     def size_half(self):
         self.size_w = self.size_w / 2
         self.size_h = self.size_h / 2
+        self.y -= self.size_h / 2
         if self.size_w <= 50 or self.size_h <= 50:
             game_world.remove_object(self)
