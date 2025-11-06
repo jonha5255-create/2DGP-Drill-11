@@ -65,8 +65,9 @@ class Zombie:
         if group == 'boy:zombie':
             game_framework.quit()
         elif group == 'zombie:ball':
-            # self.size_half()
-            pass
+            if other.stopped == False:
+                self.size_half()
+            else: pass
 
     def size_half(self):
         self.size_w = self.size_w / 2
