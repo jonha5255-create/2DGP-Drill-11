@@ -59,3 +59,11 @@ class Zombie:
     def handle_event(self, event):
         pass
 
+    def handel_collision(self, group, other):
+        if group == 'boy:zombie':
+            game_framework.quit()
+        elif group == 'zombie:ball':
+            self.size_half()
+
+    def size_half(self):
+        pass
