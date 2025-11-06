@@ -72,5 +72,5 @@ class Zombie:
     def size_half(self):
         self.size_w = self.size_w / 2
         self.size_h = self.size_h / 2
-        if self.size_w < 45 and self.size_h < 45:
+        if self.size_w <= 50 or self.size_h <= 50:
             game_world.remove_object(self)
